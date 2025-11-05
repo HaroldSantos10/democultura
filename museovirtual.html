@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cultura 360 — Museo Virtual (Mockup)</title>
+<style>
+  :root{
+    --bg:#f9fafb;
+    --card:#ffffff;
+    --accent:#0f4c6b;     /* azul oscuro */
+    --accent-2:#1e3a8a;   /* boton primario */
+    --muted:#64748b;
+    --soft:#eef6ff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(15,20,30,0.06);
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#fbfdff,var(--bg));display:flex;align-items:center;justify-content:center}
+  .device{
+    width:390px;height:844px;border-radius:28px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  }
+
+  header{padding:18px 20px;border-bottom:1px solid #eef2f6;background:var(--card)}
+  header .back{width:40px;height:40px;border-radius:10px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;margin-right:12px}
+  header h1{display:inline-block;font-size:1.1rem;color:var(--accent);margin:0;vertical-align:middle}
+  header p{margin:6px 0 0;font-size:0.82rem;color:var(--muted)}
+
+  .content{flex:1;overflow:auto;padding:16px 18px 86px}
+  .card{background:#fff;border-radius:14px;padding:12px;margin-bottom:14px;border:1px solid #f2f6f9;box-shadow:0 4px 18px rgba(12,34,56,0.03)}
+  .hero{position:relative;border-radius:12px;overflow:hidden}
+  .hero img{width:100%;height:220px;object-fit:cover;display:block}
+  .hero .overlay{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;justify-content:flex-start}
+  .btn{border:none;border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer}
+  .btn-primary{background:var(--accent-2);color:white}
+  .btn-ghost{background:rgba(255,255,255,0.9);border:1px solid rgba(15,20,30,0.06);color:var(--accent)}
+  .meta{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .tag{background:#f0fbff;color:var(--accent);padding:6px 8px;border-radius:999px;font-size:12px;border:1px solid #dfeff8}
+
+  h2{font-size:1rem;color:var(--accent);margin:0 0 6px}
+  p{color:var(--muted);font-size:0.88rem;line-height:1.45;margin:0}
+
+  .row{display:flex;gap:10px;align-items:center}
+  .thumb-video{width:120px;height:76px;border-radius:10px;overflow:hidden;background:#e6eef9;display:flex;align-items:center;justify-content:center}
+  .thumb-video img{width:100%;height:100%;object-fit:cover}
+  .small{font-size:0.78rem;color:var(--muted)}
+
+  /* Related exhibits */
+  .related{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-top:8px}
+  .related .tile{min-width:140px;background:var(--soft);border-radius:10px;padding:10px;border:1px solid #eef4fb}
+  .tile h4{margin:0;font-size:0.9rem;color:#063046}
+  .tile p{margin:6px 0 0;font-size:0.78rem;color:var(--muted)}
+
+  /* Comments */
+  .comment{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+  .avatar{width:40px;height:40px;border-radius:10px;background:#e6eef9;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .comment .body{background:#f7fbff;padding:10px;border-radius:10px;border:1px solid #eef6fb}
+  .comment .body p{margin:0;font-size:0.82rem;color:var(--muted)}
+
+  /* footer/nav */
+  .nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:360px;height:62px;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(12,34,56,0.06);display:flex;align-items:center;justify-content:space-around;padding:8px;border:1px solid #eef3f8}
+  .nav button{background:transparent;border:none;font-size:18px;color:var(--muted)}
+  .nav button.active{color:var(--accent-2)}
+
+  /* Modal 360 */
+  .modal{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,12,20,0.6);
+  }
+  .viewer{width:92%;max-width:720px;background:#fff;border-radius:14px;padding:12px}
+  .viewer img{width:100%;height:360px;object-fit:cover;border-radius:10px}
+  .viewer .close{background:#fff;border-radius:10px;padding:8px;border:1px solid #eef4fb;float:right;color:var(--accent);cursor:pointer}
+  .viewer p{color:var(--muted);font-size:0.9rem;margin-top:10px}
+
+  /* responsive small adjustments */
+  @media (max-width:420px){
+    .device{width:360px}
+    .viewer img{height:300px}
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="application" aria-label="Mockup Museo Virtual Cultura 360">
+    <header>
+      <div style="display:flex;align-items:center">
+        <div class="back" aria-hidden="true">&larr;</div>
+        <div>
+          <h1>Museo Virtual</h1>
+          <p>Explora colecciones en 360° y videos explicativos.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <!-- Hero 360 -->
+      <section class="card hero" aria-label="Hero museo">
+        <img src="https://cloudflare2.360gigapixels.com/pano/astrolabio/00371573_Museo_del_Oro___Sala_1.jpg/equirect_crop_3_1/6.jpg" alt="Sala de museo" />
+        <div class="overlay">
+          <button class="btn btn-ghost" id="open360">Explorar 360°</button>
+          <button class="btn btn-primary" id="playVideo">Ver video</button>
+        </div>
+      </section>
+
+      <!-- Info -->
+      <section class="card" aria-label="Información de la exposición">
+        <h2>Exposición: Historia y Ciencia del Agua</h2>
+        <div class="meta">
+          <span class="tag">Colección: Hidros</span>
+          <span class="tag">Duración: 12 min</span>
+        </div>
+        <p style="margin-top:10px;">
+          Esta exposición combina piezas históricas y materiales científicos que explican el ciclo del agua,
+          su importancia cultural y técnicas tradicionales para su conservación. Contenido pensado para público general.
+        </p>
+
+        <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+          <div class="thumb-video" aria-hidden="true">
+            <img src="https://cloudflare2.360gigapixels.com/pano/astrolabio/00371573_Museo_del_Oro___Sala_1.jpg/equirect_crop_3_1/6.jpg" alt="thumb video"/>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <strong style="color:var(--accent);font-size:0.95rem">Video: El ciclo del agua</strong>
+                <div class="small">Resumen 2 min</div>
+              </div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn btn-outline" id="saveExhibit">Guardar</button>
+              <button class="btn btn-primary" id="shareExhibit">Compartir</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Related exhibits -->
+      <section class="card" aria-label="Exhibiciones relacionadas">
+        <h2>Exhibiciones relacionadas</h2>
+        <div class="related" role="list">
+          <div class="tile" role="listitem">
+            <h4>Técnicas tradicionales de riego</h4>
+            <p>Artefactos y esquemas usados por comunidades rurales.</p>
+          </div>
+          <div class="tile" role="listitem">
+            <h4>Laboratorio de calidad de agua</h4>
+            <p>Experimentos interactivos y datos científicos.</p>
+          </div>
+          <div class="tile" role="listitem">
+            <h4>Cultura y agua</h4>
+            <p>Rituales, relatos y patrimonio inmaterial.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comments / Discussion -->
+      <section class="card" aria-label="Comentarios">
+        <h2>Comentarios</h2>
+        <div class="comment">
+          <div class="avatar">MJ</div>
+          <div class="body">
+            <p><strong>Maria J.:</strong> Excelente explicación visual. ¿Hay fuentes locales para aprender más?</p>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="avatar">EP</div>
+          <div class="body">
+            <p><strong>Edu. P.:</strong> Sería ideal incluir subtítulos automáticos en los videos para accesibilidad.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <input id="commentInput" placeholder="Escribe un comentario..." style="flex:1;padding:10px;border-radius:10px;border:1px solid #eef3f8" />
+          <button class="btn btn-primary" id="sendComment">Enviar</button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- bottom nav -->
+    <div class="nav" role="navigation" aria-label="Navegación principal">
+      <button title="Inicio">🏠</button>
+      <button class="active" title="Museo">🖼️</button>
+      <button title="Colabora">🤝</button>
+      <button title="Perfil">👤</button>
+    </div>
+
+    <!-- Modal viewer 360° (simulado) -->
+    <div class="modal" id="modal360" aria-hidden="true">
+      <div class="viewer" role="dialog" aria-label="Visor 360">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--accent)">Visor 360° — Sala central</strong>
+          <button class="close" id="close360">Cerrar ✕</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3d2f9b0b8b6f4c5a6bf5f3a6b7c8d9e1" alt="Vista 360 sala" />
+        <p>Interactúa (simulado): gira el dispositivo o arrastra para explorar la imagen 360°.</p>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-primary" id="download360">Descargar imagen</button>
+          <button class="btn btn-ghost" id="fullscreen360">Pantalla completa</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  // Interacciones básicas (simuladas)
+  document.getElementById('open360').addEventListener('click', function(){
+    document.getElementById('modal360').style.display = 'flex';
+    document.getElementById('modal360').setAttribute('aria-hidden','false');
+  });
+  document.getElementById('close360').addEventListener('click', function(){
+    document.getElementById('modal360').style.display = 'none';
+    document.getElementById('modal360').setAttribute('aria-hidden','true');
+  });
+
+  document.getElementById('playVideo').addEventListener('click', function(){
+    alert('Reproducción de video (simulado). Aquí abriría un reproductor con subtítulos y velocidad ajustable.');
+  });
+
+  document.getElementById('saveExhibit').addEventListener('click', function(){
+    alert('Exhibición guardada en tu colección.');
+  });
+  document.getElementById('shareExhibit').addEventListener('click', function(){
+    alert('Compartir (simulado): copia de enlace o envío a redes sociales.');
+  });
+
+  document.getElementById('sendComment').addEventListener('click', function(){
+    const input = document.getElementById('commentInput');
+    if(input.value.trim()===''){ alert('Escribe algo antes de enviar.'); return;}
+    const main = document.querySelector('[aria-label="Comentarios"]');
+    // append simple comment
+    const commentDiv = document.createElement('div');
+    commentDiv.className = 'comment';
+    commentDiv.innerHTML = '<div class="avatar">TU</div><div class="body"><p><strong>Tú:</strong> '+input.value+'</p></div>';
+    main.appendChild(commentDiv);
+    input.value='';
+    alert('Comentario publicado (simulado).');
+  });
+
+  // download 360 (simulado)
+  document.getElementById('download360').addEventListener('click', function(){
+    alert('Descargando imagen 360° (simulado). En implementación real se serviría un archivo de alta resolución.');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cultura 360 — Inicio (Mockup)</title>
+<style>
+  :root{
+    --bg:#f9fafb;
+    --card:#ffffff;
+    --accent:#0f4c6b;     /* azul oscuro (texto) */
+    --accent-2:#1e3a8a;   /* boton primario */
+    --muted:#64748b;
+    --soft:#eef6ff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(15,20,30,0.06);
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#fbfdff,var(--bg));display:flex;align-items:center;justify-content:center}
+  .device{
+    width:390px;height:844px;border-radius:28px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  }
+
+  header{padding:18px 20px;border-bottom:1px solid #eef2f6;background:var(--card)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:52px;height:52px;border-radius:12px;background:linear-gradient(180deg,#e8f4ff,#dbeefe);display:flex;align-items:center;justify-content:center;color:var(--accent-2);font-weight:800;font-size:18px;
+    box-shadow:0 4px 14px rgba(30,58,138,0.06);
+  }
+  .title{
+    display:flex;flex-direction:column;
+  }
+  .title h1{margin:0;font-size:1.05rem;color:var(--accent);letter-spacing:-0.2px}
+  .title p{margin:4px 0 0;font-size:0.82rem;color:var(--muted)}
+
+  .content{flex:1;overflow:auto;padding:16px 18px 94px}
+  .search{
+    margin-top:12px;display:flex;gap:8px;align-items:center;
+  }
+  .search input{
+    flex:1;padding:10px 12px;border-radius:12px;border:1px solid #e6eef8;background:#fff;font-size:0.9rem;color:var(--accent);
+    box-shadow:0 2px 6px rgba(12,34,56,0.03);
+  }
+  .search button{
+    background:var(--accent-2);color:#fff;border:none;padding:10px 12px;border-radius:12px;font-weight:600;cursor:pointer;
+  }
+
+  .grid-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  .cat{
+    background:var(--soft);border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid #eef5fb;
+  }
+  .cat .icon{
+    width:44px;height:44px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;box-shadow:0 6px 18px rgba(12,34,56,0.03);
+  }
+  .cat h3{margin:0;font-size:0.95rem;color:var(--accent)}
+  .cat p{margin:0;font-size:0.78rem;color:var(--muted)}
+
+  .featured{margin-top:16px}
+  .featured .card{padding:0;overflow:hidden}
+  .featured img{width:100%;height:160px;object-fit:cover;display:block}
+  .featured .meta{padding:12px 14px}
+  .featured .meta h3{margin:0;font-size:0.95rem;color:var(--accent)}
+  .featured .meta p{margin:8px 0 0;color:var(--muted);font-size:0.85rem;line-height:1.4}
+
+  .quick{display:flex;gap:8px;margin-top:12px;overflow:auto;padding-bottom:6px}
+  .quick .pill{min-width:110px;background:#fff;border-radius:10px;padding:10px;border:1px solid #eef4fb;display:inline-flex;align-items:center;gap:8px}
+  .pill .dot{width:10px;height:10px;border-radius:50%;background:#dbeafe;border:1px solid #cfe6ff}
+
+  /* footer nav */
+  .nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:360px;height:62px;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(12,34,56,0.06);display:flex;align-items:center;justify-content:space-around;padding:8px;border:1px solid #eef3f8}
+  .nav button{background:transparent;border:none;font-size:18px;color:var(--muted)}
+  .nav button.active{color:var(--accent-2)}
+
+  /* tiny responsive */
+  @media (max-width:420px){
+    .device{width:360px}
+  }
+</style>
+</head>
+<body>
+  <div class="device" role="application" aria-label="Mockup Inicio Cultura 360">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">C360</div>
+        <div class="title">
+          <h1>Cultura 360</h1>
+          <p>Ciencia y cultura sin fronteras</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="search" aria-label="Buscar contenido">
+        <input type="search" placeholder="Buscar cursos, museos, temas..." aria-label="Buscar"/>
+        <button aria-label="Buscar botón">🔎</button>
+      </div>
+
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <strong style="color:var(--accent)">Categorías</strong>
+        <span style="font-size:0.82rem;color:var(--muted)">Explora por tema</span>
+      </div>
+
+      <div class="grid-cats" role="list" aria-label="Categorías principales">
+        <div class="cat" id = "ciencia" role="listitem" tabindex="0" aria-label="Ciencia">
+          <div class="icon" >🔬</div>
+          <h3>Ciencia</h3>
+          <p>Artículos, experimentos y cursos.</p>
+        </div>
+        <div class="cat" id = "arte" role="listitem" tabindex="0" aria-label="Arte">
+          <div class="icon">🎨</div>
+          <h3>Arte</h3>
+          <p>Galerías, talleres y colecciones.</p>
+        </div>
+        <div class="cat" id = "historia" role="listitem" tabindex="0" aria-label="Historia">
+          <div class="icon">🏛️</div>
+          <h3>Historia</h3>
+          <p>Patrimonio y relatos locales.</p>
+        </div>
+        <div class="cat" id = "tecnologia" role="listitem" tabindex="0" aria-label="Tecnología">
+          <div class="icon">⚙️</div>
+          <h3>Tecnología</h3>
+          <p>Tutoriales, proyectos y recursos.</p>
+        </div>
+      </div>
+
+      <div class="featured card" aria-label="Destacados">
+        <img src="https://cloudflare2.360gigapixels.com/pano/astrolabio/00371573_Museo_del_Oro___Sala_1.jpg/equirect_crop_3_1/6.jpg" alt="Destacado museo" />
+        <div class="meta">
+          <h3>Visita: Sala interactiva — Ciclo del agua</h3>
+          <p>Explora piezas y videos que explican el ciclo hidrológico con actividades interactivas pensadas para todos los públicos.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <strong style="color:var(--accent)">Rápido</strong>
+        <span style="font-size:0.82rem;color:var(--muted)">Accesos directos</span>
+      </div>
+
+      <div class="quick" aria-label="Accesos directos">
+        <div class="pill" role="button" tabindex="0">
+          <div class="dot"></div>
+          <div>
+            <div style="font-weight:700;color:var(--accent)">Cursos</div>
+            <div style="font-size:0.78rem;color:var(--muted)">Aprende con microcursos</div>
+          </div>
+        </div>
+        <div class="pill" role="button" tabindex="0">
+          <div class="dot"></div>
+          <div>
+            <div style="font-weight:700;color:var(--accent)">Museos</div>
+            <div style="font-size:0.78rem;color:var(--muted)">Tours 360°</div>
+          </div>
+        </div>
+        <div class="pill" role="button" tabindex="0">
+          <div class="dot"></div>
+          <div>
+            <div style="font-weight:700;color:var(--accent)">Colabora</div>
+            <div style="font-size:0.78rem;color:var(--muted)">Problemas locales</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- bottom nav -->
+    <div class="nav" role="navigation" aria-label="Navegación principal">
+      <button title="Inicio" class="active">🏠</button>
+      <button title="Museo">🖼️</button>
+      <button title="Colabora">🤝</button>
+      <button title="Perfil">👤</button>
+    </div>
+  </div>
+
+<script>
+  // Simula interacción: enfocar categoría muestra alerta (puedes personalizar)
+  document.querySelectorAll('.cat').forEach(function(el){
+    el.addEventListener('click', function(){ window.location.href ='tecnologia.html' });
+  });
+  document.querySelectorAll('.pill').forEach(function(el){
+    el.addEventListener('click', function(){ alert('Acceso rápido: ' + el.textContent.trim().split('\\n')[0]); });
+  });
+  document.getElementById
+</script>
+</body>
+</html>

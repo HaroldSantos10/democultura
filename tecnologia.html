@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cultura 360 — Tecnología</title>
+<style>
+  :root{
+    --bg:#f9fafb;
+    --card:#ffffff;
+    --accent:#0f4c6b;
+    --accent-2:#1e3a8a;
+    --muted:#64748b;
+    --soft:#eef6ff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(15,20,30,0.06);
+    font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    background:linear-gradient(180deg,#fbfdff,var(--bg));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .device{
+    width:390px;
+    height:844px;
+    border-radius:28px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+
+  header{
+    padding:18px 20px;
+    border-bottom:1px solid #eef2f6;
+    background:var(--card);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo{
+    width:52px;height:52px;
+    border-radius:12px;
+    background:linear-gradient(180deg,#e8f4ff,#dbeefe);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent-2);font-weight:800;font-size:18px;
+    box-shadow:0 4px 14px rgba(30,58,138,0.06);
+  }
+  .title h1{margin:0;font-size:1.05rem;color:var(--accent)}
+  .title p{margin:4px 0 0;font-size:0.82rem;color:var(--muted)}
+
+  .content{flex:1;overflow:auto;padding:16px 18px 94px}
+  h2{margin:0;font-size:1.1rem;color:var(--accent);text-align:center}
+  .subtitle{text-align:center;font-size:0.85rem;color:var(--muted);margin-top:6px;margin-bottom:14px}
+
+  /* ---- tarjetas horizontales ---- */
+  .tech-cards{
+    display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;
+    scroll-snap-type:x mandatory;
+  }
+  .tech-cards::-webkit-scrollbar{display:none}
+  .card{
+    flex:0 0 280px;background:var(--soft);
+    border-radius:16px;overflow:hidden;
+    border:1px solid #e6eef8;
+    box-shadow:0 6px 14px rgba(12,34,56,0.03);
+    scroll-snap-align:center;
+    display:flex;flex-direction:column;
+  }
+  .card img{width:100%;height:160px;object-fit:cover}
+  .card .meta{padding:12px}
+  .card .meta h3{margin:0;font-size:0.95rem;color:var(--accent)}
+  .card .meta p{margin:8px 0 0;font-size:0.82rem;color:var(--muted);line-height:1.4}
+  .card button{
+    margin-top:10px;background:var(--accent-2);color:#fff;
+    border:none;padding:8px 12px;border-radius:10px;
+    font-size:0.8rem;font-weight:600;cursor:pointer;
+    align-self:flex-start;
+    box-shadow:0 3px 6px rgba(30,58,138,0.2);
+  }
+  .card button:hover{background:#16308a}
+
+  /* ---- sección revista científica ---- */
+  .magazine{
+    background:var(--soft);
+    border-radius:16px;
+    padding:16px;
+    text-align:center;
+    margin-top:24px;
+    border:1px solid #e6eef8;
+    box-shadow:0 6px 14px rgba(12,34,56,0.03);
+  }
+  .magazine img{
+    width:90px;
+    opacity:0.9;
+    margin-bottom:8px;
+  }
+  .magazine h3{
+    margin:6px 0;
+    color:var(--accent-2);
+    font-size:1rem;
+  }
+  .magazine p{
+    font-size:0.83rem;
+    color:var(--muted);
+    line-height:1.45;
+  }
+  .magazine .btn-group{
+    margin-top:12px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+  }
+  .btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 12px;
+    font-weight:600;
+    cursor:pointer;
+    font-size:0.8rem;
+  }
+  .btn-primary{background:var(--accent-2);color:#fff}
+  .btn-outline{
+    background:rgba(255,255,255,0.9);
+    border:1px solid rgba(15,20,30,0.1);
+    color:var(--accent);
+  }
+
+  /* ---- nav inferior ---- */
+  .nav{
+    position:fixed;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:360px;
+    height:62px;
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(12,34,56,0.06);
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding:8px;
+    border:1px solid #eef3f8;
+  }
+  .nav button{
+    background:transparent;
+    border:none;
+    font-size:18px;
+    color:var(--muted);
+  }
+  .nav button.active{color:var(--accent-2)}
+
+  @media(max-width:420px){.device{width:360px}}
+</style>
+</head>
+<body>
+  <div class="device" role="application" aria-label="Cultura 360 — Tecnología">
+    <header>
+      <div class="brand">
+        <div class="logo">C360</div>
+        <div class="title">
+          <h1>Tecnología</h1>
+          <p>Avances e innovación educativa</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <h2>Avances Tecnológicos</h2>
+      <p class="subtitle">Descubre lo más reciente en ciencia aplicada y educación digital.</p>
+
+      <!-- Tarjetas horizontales -->
+      <div class="tech-cards">
+        <div class="card">
+          <img src="https://pinion.education/wp-content/uploads/2023/11/shutterstock_2284091341.jpg" alt="IA Educativa">
+          <div class="meta">
+            <h3>IA en la Educación</h3>
+            <p>Asistentes virtuales y aprendizaje adaptativo impulsan la enseñanza personalizada.</p>
+            <button>Leer más</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://www.gostudent.org/hubfs/herramientas%20de%20ia%20para%20estudiantes.jpg" alt="Laboratorios Virtuales">
+          <div class="meta">
+            <h3>Laboratorios Virtuales 3D</h3>
+            <p>Explora simulaciones inmersivas que acercan la ciencia a cualquier dispositivo.</p>
+            <button>Explorar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1526378722484-cc7b9e1b88a1?auto=format&fit=crop&w=800&q=80" alt="Robótica Educativa">
+          <div class="meta">
+            <h3>Robótica Educativa</h3>
+            <p>Proyectos académicos con robots que integran programación y creatividad.</p>
+            <button>Ver innovación</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revista científica -->
+      <section class="magazine" aria-label="Revista científica digital">
+        <img src="https://culturatech.com/wp-content/themes/cultura/img/logo_2x.png" alt="Logo revista">
+        <h3>CulturaTech — Revista Digital</h3>
+        <p>Explora artículos sobre inteligencia artificial, biotecnología y educación STEM.  
+        Conecta con la ciencia y la tecnología desde una perspectiva cultural.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="alert('Leer edición actual (simulado).')">📖 Leer edición</button>
+          <button class="btn btn-outline" onclick="alert('Suscripción gratuita (simulado).')">💌 Suscribirme</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="nav">
+      <button title="Inicio">🏠</button>
+      <button title="Museo">🖼️</button>
+      <button title="Colabora">🤝</button>
+      <button title="Perfil" class="active">👤</button>
+    </div>
+  </div>
+</body>
+</html>

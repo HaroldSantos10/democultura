@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cultura 360 - Colabora</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 390px;
+      height: 844px;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fff;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .card h2 {
+      font-size: 0.95rem;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #1e3a8a;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid #1e3a8a;
+      color: #1e3a8a;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
+    .nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      border-top: 1px solid #e5e7eb;
+      background: #fff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .nav button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: #64748b;
+    }
+
+    .nav button.active {
+      color: #1e3a8a;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Colabora</h1>
+      <p>Publica problemas. Propón soluciones. Colabora con investigadores.</p>
+    </header>
+
+    <div class="content">
+      <div class="card">
+        <h2>Publicar problema</h2>
+        <input type="text" placeholder="Título breve (ej. Falta agua potable en mi cantón)" />
+        <textarea rows="3" placeholder="Describe el problema con datos: qué sucede, desde cuándo, impactos y recursos disponibles"></textarea>
+        <input type="text" placeholder="Ubicación (opcional)" />
+        <select>
+          <option selected disabled>Categoría</option>
+          <option>Agua</option>
+          <option>Energía</option>
+          <option>Salud</option>
+          <option>Movilidad</option>
+        </select>
+        <button class="btn-primary" style="width:100%;">Publicar problema</button>
+      </div>
+
+      <div class="card">
+        <h2>Problemas recientes</h2>
+
+        <div class="card" style="background:#fff; border:1px solid #e2e8f0;">
+          <h3 style="margin:0 0 4px;">Falta agua potable en Cantón El Roble</h3>
+          <span class="tag">En progreso</span>
+          <span class="tag">Agua</span>
+          <p>La comunidad reporta turbidez y cortes de suministro desde hace 3 meses. Afecta a 25 familias.</p>
+          <button class="btn-outline" style="width:100%;margin-bottom:8px;">Presentar propuesta</button>
+          <button class="btn-primary" style="width:100%;">Contactar comunidad</button>
+        </div>
+
+        <div class="card" style="background:#fff; border:1px solid #e2e8f0;">
+          <h3 style="margin:0 0 4px;">Camino inseguro para estudiantes</h3>
+          <span class="tag">Nuevo</span>
+          <span class="tag">Movilidad</span>
+          <p>Se solicita mejora de iluminación y señalización en el trayecto hacia la escuela.</p>
+          <button class="btn-outline" style="width:100%;margin-bottom:8px;">Ver detalles</button>
+          <button class="btn-primary" style="width:100%;">Proponer solución</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button>🏠</button>
+      <button class="active">🤝</button>
+      <button>📚</button>
+      <button>👤</button>
+    </div>
+  </div>
+</body>
+</html>
