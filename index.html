@@ -75,13 +75,38 @@
   @media (max-width:420px){
     .device{width:360px}
   }
+
+  .logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #e8f4ff, #dbeefe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-2);
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(30,58,138,0.06);
+  overflow: hidden; /* 🔹 evita que la imagen se salga del contenedor */
+}
+
+.logo img {
+  width: 100%;      /* 🔹 ocupa el ancho del div */
+  height: 100%;     /* 🔹 ocupa el alto del div */
+  object-fit: cover; /* 🔹 mantiene proporción sin deformarse */
+  border-radius: 12px; /* 🔹 coincide con el contenedor */
+}
+
 </style>
 </head>
 <body>
   <div class="device" role="application" aria-label="Mockup Inicio Cultura 360">
     <header>
       <div class="brand">
-        <div class="logo" aria-hidden="true">C360</div>
+        <div class="logo" aria-hidden="true">
+          <img src="logo.png" srcset="">
+        </div>
         <div class="title">
           <h1>Cultura 360</h1>
           <p>Ciencia y cultura sin fronteras</p>
@@ -164,22 +189,41 @@
 
     <!-- bottom nav -->
     <div class="nav" role="navigation" aria-label="Navegación principal">
-      <button title="Inicio" class="active">🏠</button>
-      <button title="Museo">🖼️</button>
-      <button title="Colabora">🤝</button>
+      <button title="Inicio" onclick="window.location.href = 'index.html'" id="inicio" class="active">🏠</button>
+      <button title="Museo" onclick="window.location.href = 'museovirtual.html'">🖼️</button>
+      <button title="Colabora" onclick="window.location.href = 'foroproblema.html'" id="colabora">🤝</button>
       <button title="Perfil">👤</button>
     </div>
   </div>
 
 <script>
   // Simula interacción: enfocar categoría muestra alerta (puedes personalizar)
-  document.querySelectorAll('.cat').forEach(function(el){
-    el.addEventListener('click', function(){ window.location.href ='tecnologia.html' });
-  });
-  document.querySelectorAll('.pill').forEach(function(el){
-    el.addEventListener('click', function(){ alert('Acceso rápido: ' + el.textContent.trim().split('\\n')[0]); });
-  });
-  document.getElementById
+  
+
+
+  document.getElementById('arte').addEventListener('click', function() {
+    window.location.href = 'museovirtual.html';
+    });
+  
+  document.getElementById('ciencia').addEventListener('click', function(){
+    window.location.href = "tecnologia.html"
+  })
+
+
+  document.getElementById('historia').addEventListener('click', function(){
+    window.location.href = "museovirtual.html"
+  })
+
+  document.getElementById('tecnologia').addEventListener('click', function(){
+    window.location.href = "tecnologia.html"
+  })
+
+  document.getElementById('Museo').addEventListener('click', function(){
+    window.location.href = "museovirtual.html"
+  })
+
+
+  
 </script>
 </body>
 </html>

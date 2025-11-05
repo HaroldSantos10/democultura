@@ -159,16 +159,40 @@
   .nav button.active{color:var(--accent-2)}
 
   @media(max-width:420px){.device{width:360px}}
+  .logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #e8f4ff, #dbeefe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-2);
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(30,58,138,0.06);
+  overflow: hidden; /* 🔹 evita que la imagen se salga del contenedor */
+}
+
+.logo img {
+  width: 100%;      /* 🔹 ocupa el ancho del div */
+  height: 100%;     /* 🔹 ocupa el alto del div */
+  object-fit: cover; /* 🔹 mantiene proporción sin deformarse */
+  border-radius: 12px; /* 🔹 coincide con el contenedor */
+}
+
 </style>
 </head>
 <body>
-  <div class="device" role="application" aria-label="Cultura 360 — Tecnología">
+  <div class="device" role="application" aria-label="Mockup Inicio Cultura 360">
     <header>
       <div class="brand">
-        <div class="logo">C360</div>
+        <div class="logo" aria-hidden="true">
+          <img src="logo.png" srcset="">
+        </div>
         <div class="title">
-          <h1>Tecnología</h1>
-          <p>Avances e innovación educativa</p>
+          <h1>Cultura 360</h1>
+          <p>Ciencia y cultura sin fronteras</p>
         </div>
       </div>
     </header>
@@ -184,7 +208,7 @@
           <div class="meta">
             <h3>IA en la Educación</h3>
             <p>Asistentes virtuales y aprendizaje adaptativo impulsan la enseñanza personalizada.</p>
-            <button>Leer más</button>
+            <button onclick="window.location.href = 'tecDetail.html'">Leer más</button>
           </div>
         </div>
 
@@ -193,7 +217,7 @@
           <div class="meta">
             <h3>Laboratorios Virtuales 3D</h3>
             <p>Explora simulaciones inmersivas que acercan la ciencia a cualquier dispositivo.</p>
-            <button>Explorar</button>
+            <button onclick="window.location.href = 'tecDetail.html'">Explorar</button>
           </div>
         </div>
 
@@ -214,17 +238,17 @@
         <p>Explora artículos sobre inteligencia artificial, biotecnología y educación STEM.  
         Conecta con la ciencia y la tecnología desde una perspectiva cultural.</p>
         <div class="btn-group">
-          <button class="btn btn-primary" onclick="alert('Leer edición actual (simulado).')">📖 Leer edición</button>
-          <button class="btn btn-outline" onclick="alert('Suscripción gratuita (simulado).')">💌 Suscribirme</button>
+          <button class="btn btn-primary" onclick="window.location.href = 'tecDetail.html'">📖 Leer edición</button>
+          <button class="btn btn-outline" onclick="window.location.href = 'tecDetail.html'">💌 Suscribirme</button>
         </div>
       </section>
     </main>
 
-    <div class="nav">
-      <button title="Inicio">🏠</button>
-      <button title="Museo">🖼️</button>
-      <button title="Colabora">🤝</button>
-      <button title="Perfil" class="active">👤</button>
+    <div class="nav" role="navigation" aria-label="Navegación principal">
+      <button title="Inicio" onclick="window.location.href = 'index.html'" id="inicio" class="active">🏠</button>
+      <button title="Museo" onclick="window.location.href = 'museovirtual.html'">🖼️</button>
+      <button title="Colabora" onclick="window.location.href = 'foroproblema.html'" id="colabora">🤝</button>
+      <button title="Perfil">👤</button>
     </div>
   </div>
 </body>

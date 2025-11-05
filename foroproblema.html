@@ -9,7 +9,7 @@
       font-family: 'Inter', sans-serif;
       background-color: #f9fafb;
       margin: 0;
-      padding: 0;
+      padding: 0; 
       display: flex;
       justify-content: center;
     }
@@ -181,11 +181,11 @@
       </div>
     </div>
 
-    <div class="nav">
-      <button>🏠</button>
-      <button class="active">🤝</button>
-      <button>📚</button>
-      <button>👤</button>
+    <div class="nav" role="navigation" aria-label="Navegación principal">
+      <button title="Inicio" onclick="window.location.href = 'index.html'" id="inicio" class="active">🏠</button>
+      <button title="Museo" onclick="window.location.href = 'museovirtual.html'">🖼️</button>
+      <button title="Colabora" onclick="window.location.href = 'foroproblema.html'" id="colabora">🤝</button>
+      <button title="Perfil">👤</button>
     </div>
   </div>
 </body>

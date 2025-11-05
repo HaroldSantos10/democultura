@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#f9fafb;
-    --card:#ffffff;
+    --card:#ffffff; 
     --accent:#0f4c6b;
     --accent-2:#1e3a8a;
     --muted:#64748b;
@@ -131,16 +131,40 @@
   .nav button.active{color:var(--accent-2)}
 
   @media(max-width:420px){.device{width:360px}}
+  .logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #e8f4ff, #dbeefe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-2);
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(30,58,138,0.06);
+  overflow: hidden; /* 🔹 evita que la imagen se salga del contenedor */
+}
+
+.logo img {
+  width: 100%;      /* 🔹 ocupa el ancho del div */
+  height: 100%;     /* 🔹 ocupa el alto del div */
+  object-fit: cover; /* 🔹 mantiene proporción sin deformarse */
+  border-radius: 12px; /* 🔹 coincide con el contenedor */
+}
+
 </style>
 </head>
 <body>
-  <div class="device" role="application" aria-label="Cultura 360 — Artículo tecnológico">
+  <div class="device" role="application" aria-label="Mockup Inicio Cultura 360">
     <header>
       <div class="brand">
-        <div class="logo">C360</div>
+        <div class="logo" aria-hidden="true">
+          <img src="logo.png" srcset="">
+        </div>
         <div class="title">
-          <h1>Artículo</h1>
-          <p>Innovación y aprendizaje</p>
+          <h1>Cultura 360</h1>
+          <p>Ciencia y cultura sin fronteras</p>
         </div>
       </div>
     </header>
@@ -150,21 +174,23 @@
       <h2>IA y el Futuro de la Educación</h2>
       <p class="article-meta">Publicado en <strong>CulturaTech</strong> · 2 de noviembre de 2025</p>
 
-      <p>La inteligencia artificial (IA) ha transformado la forma en que aprendemos. Desde tutores virtuales hasta sistemas de recomendación personalizados, la tecnología está redefiniendo el acceso al conocimiento.</p>
-      <p>En universidades y centros de investigación, la IA no solo optimiza procesos, sino que fomenta la curiosidad y la colaboración interdisciplinaria. Plataformas inteligentes detectan patrones de aprendizaje y adaptan los contenidos a cada estudiante, potenciando su desarrollo.</p>
-      <p>La revista <strong>Science & Future</strong> destaca que el verdadero reto no es la automatización, sino mantener la esencia humana en la educación. Ética, creatividad y pensamiento crítico siguen siendo pilares irremplazables.</p>
-
       <section class="ia-section" aria-label="Simplificar con inteligencia artificial">
         <p>¿Quieres una versión más breve? Simplifica este artículo con IA y obtén una lectura rápida.</p>
         <button class="ia-button" onclick="simplificarTexto()">✨ Simplificar con IA</button>
       </section>
+
+      <p>La inteligencia artificial (IA) ha transformado la forma en que aprendemos. Desde tutores virtuales hasta sistemas de recomendación personalizados, la tecnología está redefiniendo el acceso al conocimiento.</p>
+      <p>En universidades y centros de investigación, la IA no solo optimiza procesos, sino que fomenta la curiosidad y la colaboración interdisciplinaria. Plataformas inteligentes detectan patrones de aprendizaje y adaptan los contenidos a cada estudiante, potenciando su desarrollo.</p>
+      <p>La revista <strong>Science & Future</strong> destaca que el verdadero reto no es la automatización, sino mantener la esencia humana en la educación. Ética, creatividad y pensamiento crítico siguen siendo pilares irremplazables.</p>
+
+
     </main>
 
-    <div class="nav">
-      <button title="Inicio">🏠</button>
-      <button title="Museo">🖼️</button>
-      <button title="Colabora">🤝</button>
-      <button title="Perfil" class="active">👤</button>
+    <div class="nav" role="navigation" aria-label="Navegación principal">
+      <button title="Inicio" onclick="window.location.href = 'index.html'" id="inicio" class="active">🏠</button>
+      <button title="Museo" onclick="window.location.href = 'museovirtual.html'">🖼️</button>
+      <button title="Colabora" onclick="window.location.href = 'foroproblema.html'" id="colabora">🤝</button>
+      <button title="Perfil">👤</button>
     </div>
   </div>
 
